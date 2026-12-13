@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b1140">
+<title>Finn vs Parker</title>
+<style>
+  :root { --court:#c8753a; --line:#f6e6c8; --ball:#f08a24; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+    color: #fff;
+    background:
+      radial-gradient(circle at 50% 120%, rgba(240,138,36,.35), transparent 55%),
+      linear-gradient(160deg, #1b1140 0%, #2c1a5e 55%, #16213e 100%);
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px 16px;
+  }
+  main {
+    width: 100%; max-width: 560px; text-align: center;
+    background: rgba(255,255,255,.06);
+    border: 3px solid rgba(255,255,255,.15);
+    border-radius: 28px;
+    padding: 28px 22px 26px;
+    box-shadow: 0 18px 50px rgba(0,0,0,.45);
+  }
+  .ball {
+    width: 84px; height: 84px; margin: 0 auto 10px; border-radius: 50%;
+    background: var(--ball);
+    border: 4px solid #2a1608;
+    position: relative; overflow: hidden;
+    box-shadow: inset -8px -8px 0 rgba(0,0,0,.18), 0 6px 0 rgba(0,0,0,.3);
+  }
+  .ball::before, .ball::after { content: ""; position: absolute; background: #2a1608; }
+  .ball::before { left: 50%; top: -4px; bottom: -4px; width: 4px; margin-left: -2px; }
+  .ball::after { top: 50%; left: -4px; right: -4px; height: 4px; margin-top: -2px; }
+  h1 {
+    margin: 6px 0 2px; font-size: clamp(34px, 9vw, 54px); letter-spacing: 1px;
+    text-transform: uppercase;
+    text-shadow: 3px 3px 0 #000, 0 0 18px rgba(240,138,36,.6);
+  }
+  h1 .vs { color: var(--ball); padding: 0 6px; }
+  .sub { margin: 0 0 22px; color: var(--line); font-size: 17px; }
+  .buttons { display: flex; flex-direction: column; gap: 16px; }
+  a.btn {
+    display: block; text-decoration: none; color: #1b1140;
+    font-weight: 800; font-size: clamp(20px, 5vw, 26px);
+    padding: 20px 18px; border-radius: 18px;
+    background: linear-gradient(#ffd36b, #f5a623);
+    border: 3px solid #2a1608;
+    box-shadow: 0 6px 0 #2a1608;
+    transition: transform .08s, box-shadow .08s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  a.btn.alt {
+    background: linear-gradient(#8fe3ff, #3aa7e0);
+    color: #0b1a2b;
+  }
+  a.btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #2a1608; }
+  a.btn small { display: block; font-weight: 600; font-size: 14px; opacity: .8; margin-top: 4px; }
+  .tips {
+    margin: 24px 0 0; padding: 12px 14px; border-radius: 14px;
+    background: rgba(0,0,0,.25); color: var(--line);
+    font-size: 15px; line-height: 1.45;
+  }
+  .court { margin-top: 18px; height: 6px; border-radius: 3px; background: repeating-linear-gradient(90deg, var(--court) 0 18px, #b5662f 18px 36px); opacity: .8; }
+  @media (max-height: 420px) and (orientation: landscape) {
+    main { max-width: 760px; padding: 16px 22px; }
+    .ball { width: 56px; height: 56px; }
+    .buttons { flex-direction: row; }
+    a.btn { flex: 1; padding: 16px 12px; }
+    .tips { margin-top: 14px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="ball" aria-hidden="true"></div>
+  <h1>Finn <span class="vs">vs</span> Parker</h1>
+  <p class="sub">Brick Ball Jam &mdash; pick a game to play</p>
+  <div class="buttons">
+    <a class="btn" href="main.html">Play<small>The main game, with online and mobile mode</small></a>
+    <a class="btn alt" href="chat.html">Play: Difficulty + Chat edition<small>Easy / Medium / Hard, online chat and mobile mode</small></a>
+  </div>
+  <p class="tips">&#128241; On a phone, turn it sideways (landscape).<br>&#128187; On a laptop use the keyboard, or plug in a controller.</p>
+  <div class="court" aria-hidden="true"></div>
+</main>
+</body>
+</html>
